@@ -57,7 +57,7 @@ Findings are printed as a severity-sorted table and saved as a JSON report in a 
 
 ```bash
 git clone https://github.com/public0x/KeyHound.git
-cd keyhound
+cd KeyHound
 python3 -m venv venv && source venv/bin/activate    # optional
 pip install -r requirements.txt                     # no external packages needed
 ```
@@ -78,7 +78,7 @@ python -m keyhound my_app.apk -o results  # custom output directory
 python -m keyhound --help                 # full help with examples
 ```
 
-On startup the tool shows the legal notice and requires you to type `yes` to confirm authorisation. Anything else exits without scanning. Press **Ctrl+C** at any time to stop safely (a partial report is still saved).
+On startup the tool shows the legal notice and requires you to type `yes` to confirm authorisation. Anything else exits without scanning. Press **Ctrl+C** to request a clean stop; the scanner checks for the stop request between archive entries and saves a partial report.
 
 Run the tests:
 
@@ -131,7 +131,7 @@ Totals: HIGH=5  MEDIUM=6  LOW=4  INFO=0
 | Scope declaration | The target file is displayed as the declared scope before scanning | Keeps the scan limited to one authorised file. |
 | Safe default | Default target is the bundled fake `samples/demo.apk` | An accidental run can only touch harmless test data. |
 | Dry-run | `--dry-run` validates without scanning | Lets users confirm scope safely. |
-| Kill switch | Ctrl+C sets a stop flag; scan ends cleanly | Allows immediate, safe abort. |
+| Stop request | Ctrl+C sets a stop flag checked between archive entries | Allows a clean stop and partial report without claiming interruption inside an active entry. |
 | Passive only | No network access, no app execution, no credential validation | Avoids any impact on live systems. |
 | Data minimisation | Nothing extracted to disk; secrets masked; no upload | Avoids creating new copies of sensitive data. |
 | Local labelled output | Reports go only to `output/` and are git-ignored | Prevents accidental publication of findings. |
@@ -160,7 +160,7 @@ Totals: HIGH=5  MEDIUM=6  LOW=4  INFO=0
 - Any use that violates the Computer Crimes Act 1997 or UniKL policy.
 
 **Emergency stop procedure**
-1. Press **Ctrl+C** to stop the scan (partial report saved).
+1. Press **Ctrl+C** to request a clean stop. The scanner checks for the request between archive entries and saves a partial report.
 2. If the terminal is unresponsive, close it or kill the process (`kill <pid>`).
 3. If you believe you scanned something out of scope: stop, delete the report in `output/`, and inform your lecturer and the file owner immediately.
 
@@ -200,4 +200,4 @@ keyhound/
 
 ## Contributors and License
 
-Team members: MUHAMMAD AMMAR BIN ADI HARRIZAM (5222610088), MUHAMMAD HATIM BIN HASNUL (5222610075), NABIL HAIKAL BIN MHD AZLEE (52215225386), HAGI MIRE ABDISALAM FARAH (52215225436). Released under the **MIT License** (see `LICENSE`).
+Team members: MUHAMMAD AMMAR BIN ADI HARRIZAM, MUHAMMAD HATIM BIN HASNUL, NABIL HAIKAL BIN MHD AZLEE, HAGI MIRE ABDISALAM FARAH. Released under the **MIT License** (see `LICENSE`).
