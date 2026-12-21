@@ -1,7 +1,7 @@
 """Builds samples/demo.apk: a deliberately vulnerable, FAKE APK-shaped ZIP.
 
 It is NOT an installable app. It only contains fake secrets and code strings so
-APKScan has something safe to detect. All keys below are dummy values.
+KeyHound has something safe to detect. All keys below are dummy values.
 """
 import os
 import zipfile
