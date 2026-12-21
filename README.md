@@ -131,7 +131,7 @@ Totals: HIGH=5  MEDIUM=6  LOW=4  INFO=0
 | Scope declaration | The target file is displayed as the declared scope before scanning | Keeps the scan limited to one authorised file. |
 | Safe default | Default target is the bundled fake `samples/demo.apk` | An accidental run can only touch harmless test data. |
 | Dry-run | `--dry-run` validates without scanning | Lets users confirm scope safely. |
-| Kill switch | Ctrl+C sets a stop flag; scan ends cleanly | Allows immediate, safe abort. |
+| Stop request | Ctrl+C sets a stop flag checked between archive entries | Allows a clean stop and partial report without claiming interruption inside an active entry. |
 | Passive only | No network access, no app execution, no credential validation | Avoids any impact on live systems. |
 | Data minimisation | Nothing extracted to disk; secrets masked; no upload | Avoids creating new copies of sensitive data. |
 | Local labelled output | Reports go only to `output/` and are git-ignored | Prevents accidental publication of findings. |
