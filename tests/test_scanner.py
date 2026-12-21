@@ -64,8 +64,8 @@ class ScannerTests(unittest.TestCase):
             with zipfile.ZipFile(apk_path, "w") as archive:
                 archive.writestr("first.txt", b"123")
                 archive.writestr("second.txt", b"456")
-            with unittest.mock.patch("keyhound.scanner.MAX_FILE_SIZE", 10), \
-                 unittest.mock.patch("keyhound.scanner.MAX_TOTAL_UNCOMPRESSED_SIZE", 5):
+            with mock.patch("keyhound.scanner.MAX_FILE_SIZE", 10), \
+                 mock.patch("keyhound.scanner.MAX_TOTAL_UNCOMPRESSED_SIZE", 5):
                 findings, stats = scan_apk(apk_path)
         self.assertEqual(stats["files_scanned"], 1)
         self.assertEqual(stats["files_skipped"], 1)
@@ -77,7 +77,7 @@ class ScannerTests(unittest.TestCase):
             with zipfile.ZipFile(apk_path, "w") as archive:
                 archive.writestr("first.txt", b"one")
                 archive.writestr("second.txt", b"two")
-            with unittest.mock.patch("keyhound.scanner.MAX_ARCHIVE_ENTRIES", 1):
+            with mock.patch("keyhound.scanner.MAX_ARCHIVE_ENTRIES", 1):
                 _, stats = scan_apk(apk_path)
         self.assertEqual(stats["files_total"], 2)
         self.assertEqual(stats["files_scanned"], 1)
