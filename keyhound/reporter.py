@@ -21,7 +21,7 @@ def print_summary(findings):
 
 def write_report(target, findings, stats, out_dir):
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, f"apkscan_report_{datetime.now():%Y%m%d_%H%M%S}.json")
+    path = os.path.join(out_dir, f"keyhound_report_{datetime.now():%Y%m%d_%H%M%S}.json")
     report = {
         "tool": "KeyHound",
         "note": "Local report. Secret values are masked. Handle per README disclosure guidance.",
