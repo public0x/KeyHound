@@ -4,7 +4,7 @@
 
 - **Attack category:** Mobile Application Attack (insecure storage detector / secret key scanner)
 - **Course:** Ethical Hacking (IKB31603), UniKL MIIT, October 2026
-- **Language:** Python 3.8+ (standard library only)
+- **Language:** Python 3.10+ (standard library only)
 - **Version:** 1.0.0
 
 ---
@@ -99,7 +99,7 @@ HIGH     STO001  classes.dex                        World-readable/writable file
 MEDIUM   STO005  AndroidManifest.xml                Backup allowed (android:allowBackup=true)
 ...
 Totals: HIGH=5  MEDIUM=6  LOW=4  INFO=0
-[+] Report saved locally: output/apkscan_report_<timestamp>.json
+[+] Report saved locally: output/keyhound_report_<timestamp>.json
 ```
 
 
@@ -135,7 +135,7 @@ Totals: HIGH=5  MEDIUM=6  LOW=4  INFO=0
 | Passive only | No network access, no app execution, no credential validation | Avoids any impact on live systems. |
 | Data minimisation | Nothing extracted to disk; secrets masked; no upload | Avoids creating new copies of sensitive data. |
 | Local labelled output | Reports go only to `output/` and are git-ignored | Prevents accidental publication of findings. |
-| Resource safety | Entries over 10 MB are skipped | Guards against oversized/zip-bomb entries. |
+| Resource safety | Entries over 10 MB, archives over 10,000 entries, and scans exceeding 100 MB of aggregate uncompressed content are skipped. | Limits per-entry and aggregate archive resource use. |
 
 ## Rules of Engagement (RoE)
 
